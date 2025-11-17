@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  web:
+    build: .
+    # Image to tag when building; used by `docker compose push`
+    # Set DOCKER_IMAGE env var or replace <your-username> below
+    image: ${DOCKER_IMAGE:-<your-username>/hospital-frontend:latest}
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+  dev:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
